@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova transferência Pix | Vulpi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="min-h-screen">
+
+  <svg class="absolute h-0 w-0" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  </svg>
+
+  <aside class="fixed inset-y-3 left-3 hidden w-60 flex-col rounded-3xl bg-[color:var(--vulpi-dark)] p-5 shadow-2xl md:flex">
+    <a href="#" class="flex items-center gap-3 px-2 py-2 text-white">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-[color:var(--vulpi-red)]">
+        <img src="logo-vulpi.png" alt="" class="h-6 w-auto">
+      </span>
+      <span class="text-2xl font-extrabold tracking-tight">vulpi</span>
+    </a>
+
+    <nav class="mt-8 flex flex-col gap-1" aria-label="Menu principal">
+      <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-400 transition hover:bg-white/5 hover:text-white">
+        <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-home"/></svg>Início
+      </a>
+      <a href="#" aria-current="page" class="flex items-center gap-3 rounded-xl bg-[color:var(--vulpi-red)] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-red-500/30">
+        <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-swap"/></svg>Transferências
+      </a>
+      <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-400 transition hover:bg-white/5 hover:text-white">
+        <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-bag"/></svg>Poupança
+      </a>
+      <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-400 transition hover:bg-white/5 hover:text-white">
+        <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-card"/></svg>Pagamentos
+      </a>
+      <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-400 transition hover:bg-white/5 hover:text-white">
+        <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-user"/></svg>Minha conta
+      </a>
+    </nav>
+
+    <a href="#" class="mt-auto flex items-center gap-3 border-t border-white/10 px-2 pt-5 text-sm text-slate-400 transition hover:text-white">
+      <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-help"/></svg>Central de Ajuda
+    </a>
+  </aside>
+
+  <main class="px-4 pb-12 pt-6 md:ml-72 md:px-10">
+
+    <header class="flex items-center justify-between gap-3">
+      <button type="button" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white shadow-sm ring-1 ring-[color:var(--vulpi-line)] transition hover:ring-[color:var(--vulpi-red)] md:hidden">
+        <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <nav aria-label="Você está em" class="min-w-0 flex-1 text-xs text-[color:var(--vulpi-muted)] sm:text-sm">
+        <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <li>Início</li><li aria-hidden="true">/</li>
+          <li>Transferências</li><li aria-hidden="true">/</li>
+          <li>Área Pix</li><li aria-hidden="true">/</li>
+          <li aria-current="page" class="font-bold text-[color:var(--vulpi-ink)]">Nova transferência</li>
+        </ol>
+      </nav>
+      <a href="#" aria-label="Minha conta: Iago Marucci" class="group flex shrink-0 items-center gap-3 rounded-full bg-white py-1 pl-1 pr-1 shadow-sm ring-1 ring-[color:var(--vulpi-line)] transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-[color:var(--vulpi-red)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:pr-4">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-[color:var(--vulpi-red)] text-sm font-bold text-white transition duration-200 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">IM</span>
+        <span class="hidden text-sm font-semibold sm:block">Iago Marucci</span>
+      </a>
+    </header>
+
+    <h1 class="mt-6 text-2xl font-extrabold tracking-tight md:text-3xl">Nova transferência Pix</h1>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+
+      <form action="#" class="space-y-8 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[color:var(--vulpi-line)] md:p-8">
+
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
+            <label for="valor" class="font-bold">Valor da transferência</label>
+            <span class="text-[color:var(--vulpi-muted)]">Saldo disponível: <strong class="text-[color:var(--vulpi-ink)]">R$ 7.560,81</strong></span>
+          </div>
+          <div class="mt-3 flex items-center gap-3 rounded-2xl border border-[color:var(--vulpi-line)] bg-[color:var(--vulpi-bg)] px-4 py-3 focus-within:border-[color:var(--vulpi-red)] focus-within:ring-2 focus-within:ring-red-200">
+            <span class="text-lg font-bold text-[color:var(--vulpi-muted)] sm:text-xl">R$</span>
+            <input id="valor" name="valor" type="text" inputmode="decimal" value="350,00" maxlength="12" class="min-w-0 flex-1 bg-transparent text-2xl font-extrabold outline-none sm:text-3xl">
+            <button type="button" id="limpar" aria-label="Limpar valor" class="rounded-full p-1.5 text-[color:var(--vulpi-muted)] transition hover:bg-white hover:text-[color:var(--vulpi-ink)]">
+              <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-x"/></svg>
+            </button>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button type="button" data-add="10" class="rounded-full border border-[color:var(--vulpi-line)] px-4 py-1.5 text-sm font-semibold transition hover:border-[color:var(--vulpi-red)] hover:text-[color:var(--vulpi-red)]">+ R$ 10</button>
+            <button type="button" data-add="50" class="rounded-full border border-[color:var(--vulpi-line)] px-4 py-1.5 text-sm font-semibold transition hover:border-[color:var(--vulpi-red)] hover:text-[color:var(--vulpi-red)]">+ R$ 50</button>
+            <button type="button" data-add="100" class="rounded-full border border-[color:var(--vulpi-line)] px-4 py-1.5 text-sm font-semibold transition hover:border-[color:var(--vulpi-red)] hover:text-[color:var(--vulpi-red)]">+ R$ 100</button>
+          </div>
+        </div>
+
+        <fieldset>
+          <div class="flex items-center justify-between gap-3">
+            <legend class="text-sm font-bold">Enviar para</legend>
+            <button type="button" id="ver-contatos" aria-expanded="false" aria-controls="contatos" class="rounded-lg px-1 text-sm font-semibold text-[color:var(--vulpi-red)] hover:underline">Ver contatos</button>
+          </div>
+          <div id="contatos" class="contatos">
+           <div>
+            <div class="flex flex-wrap gap-2 px-1 pb-1 pt-3">
+            <label class="cursor-pointer" style="--i:0">
+              <input type="radio" name="contato" class="peer sr-only" checked data-nome="Mariana Souza" data-email="mariana@email.com" data-banco="Nubank" data-iniciais="MR" data-cor="#d97706">
+              <span class="flex items-center gap-2 rounded-full border border-[color:var(--vulpi-line)] py-1.5 pl-1.5 pr-4 text-sm font-semibold transition peer-checked:border-[color:var(--vulpi-red)] peer-checked:bg-red-50 peer-focus-visible:ring-2 peer-focus-visible:ring-[color:var(--vulpi-red)]">
+                <span class="grid h-8 w-8 place-items-center rounded-full bg-amber-600 text-xs font-bold text-white">MR</span>Mariana
+              </span>
+            </label>
+            <label class="cursor-pointer" style="--i:1">
+              <input type="radio" name="contato" class="peer sr-only" data-nome="Lucas Costa" data-email="lucas@email.com" data-banco="Itaú" data-iniciais="LC" data-cor="#101014">
+              <span class="flex items-center gap-2 rounded-full border border-[color:var(--vulpi-line)] py-1.5 pl-1.5 pr-4 text-sm font-semibold transition peer-checked:border-[color:var(--vulpi-red)] peer-checked:bg-red-50 peer-focus-visible:ring-2 peer-focus-visible:ring-[color:var(--vulpi-red)]">
+                <span class="grid h-8 w-8 place-items-center rounded-full bg-[color:var(--vulpi-dark)] text-xs font-bold text-white">LC</span>Lucas
+              </span>
+            </label>
+            <label class="cursor-pointer" style="--i:2">
+              <input type="radio" name="contato" class="peer sr-only" data-nome="Thiago Alves" data-email="thiago@email.com" data-banco="Inter" data-iniciais="TH" data-cor="#0284c7">
+              <span class="flex items-center gap-2 rounded-full border border-[color:var(--vulpi-line)] py-1.5 pl-1.5 pr-4 text-sm font-semibold transition peer-checked:border-[color:var(--vulpi-red)] peer-checked:bg-red-50 peer-focus-visible:ring-2 peer-focus-visible:ring-[color:var(--vulpi-red)]">
+                <span class="grid h-8 w-8 place-items-center rounded-full bg-sky-600 text-xs font-bold text-white">TH</span>Thiago
+              </span>
+            </label>
+            </div>
+           </div>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="chave" class="text-sm font-bold">Chave Pix</label>
+          <div class="mt-3 flex items-center gap-2 rounded-2xl border border-[color:var(--vulpi-line)] px-4 py-3 focus-within:border-[color:var(--vulpi-red)] focus-within:ring-2 focus-within:ring-red-200">
+            <input id="chave" name="chave" type="text" value="mariana@email.com" placeholder="email@exemplo.com" class="min-w-0 flex-1 bg-transparent outline-none">
+            <button type="button" class="flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold text-[color:var(--vulpi-muted)] transition hover:text-[color:var(--vulpi-ink)]">
+              <svg class="ic h-4 w-4" aria-hidden="true"><use href="#i-paste"/></svg>Colar
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="descricao" class="text-sm font-bold">Descrição <span class="font-normal text-[color:var(--vulpi-muted)]">(opcional)</span></label>
+          <input id="descricao" name="descricao" type="text" maxlength="100" placeholder="Ex.: aluguel de dezembro" class="mt-3 w-full rounded-2xl border border-[color:var(--vulpi-line)] px-4 py-3 outline-none focus:border-[color:var(--vulpi-red)] focus:ring-2 focus:ring-red-200">
+        </div>
+
+        <div class="flex flex-col-reverse gap-3 border-t border-[color:var(--vulpi-line)] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <a href="#" class="rounded-xl px-5 py-3 text-center text-sm font-bold text-[color:var(--vulpi-muted)] transition hover:text-[color:var(--vulpi-ink)]">Cancelar</a>
+          <button type="submit" class="flex items-center justify-center gap-2 rounded-xl bg-[color:var(--vulpi-red)] px-8 py-3.5 font-bold text-white shadow-lg shadow-red-500/30 transition hover:brightness-95">
+            Continuar
+            <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+      </form>
+
+      <aside class="min-w-0 self-start rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[color:var(--vulpi-line)] md:p-6 lg:sticky lg:top-6">
+        <div class="flex items-center justify-between gap-3 border-b border-[color:var(--vulpi-line)] pb-4">
+          <h2 class="text-lg font-extrabold">Resumo</h2>
+          <span class="flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-[color:var(--vulpi-green)]">
+            <svg class="ic h-3.5 w-3.5" aria-hidden="true"><use href="#i-zap"/></svg>Pix instantâneo
+          </span>
+        </div>
+
+        <p class="mt-5 text-sm text-[color:var(--vulpi-muted)]">Total a transferir</p>
+        <p id="resumo-total" class="break-all text-3xl font-extrabold tracking-tight sm:text-4xl">R$ 350,00</p>
+
+        <div class="mt-5 flex items-center gap-3 rounded-2xl bg-[color:var(--vulpi-bg)] p-4">
+          <span id="resumo-avatar" class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-amber-600 text-sm font-bold text-white">MR</span>
+          <div class="min-w-0">
+            <p id="resumo-nome" class="font-bold">Mariana Souza</p>
+            <p id="resumo-email" class="truncate text-sm text-[color:var(--vulpi-muted)]">mariana@email.com</p>
+            <p id="resumo-banco" class="text-sm text-[color:var(--vulpi-muted)]">Nubank</p>
+          </div>
+        </div>
+
+        <dl class="mt-5 space-y-3 text-sm">
+          <div class="flex justify-between gap-3"><dt class="text-[color:var(--vulpi-muted)]">Tarifa</dt><dd class="font-semibold text-[color:var(--vulpi-green)]">Gratuita</dd></div>
+          <div class="flex justify-between gap-3"><dt class="text-[color:var(--vulpi-muted)]">Previsão de envio</dt><dd class="font-semibold">Imediato</dd></div>
+        </dl>
+      </aside>
+
+    </div>
+  </main>
+
+  <div id="menu-mobile" class="fixed inset-0 z-30 hidden md:hidden" role="dialog" aria-modal="true" aria-label="Menu principal">
+    <div id="fechar-fundo" class="absolute inset-0 bg-black/50"></div>
+    <aside class="absolute inset-y-3 left-3 flex w-72 max-w-[85%] flex-col rounded-3xl bg-[color:var(--vulpi-dark)] p-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3 px-2 py-2 text-white">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-[color:var(--vulpi-red)]">
+            <img src="logo-vulpi.png" alt="" class="h-6 w-auto">
+          </span>
+          <span class="text-2xl font-extrabold tracking-tight">vulpi</span>
+        </a>
+        <button type="button" id="fechar-menu" aria-label="Fechar menu" class="rounded-full p-2 text-slate-400 transition hover:bg-white/5 hover:text-white">
+          <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <nav class="mt-8 flex flex-col gap-1" aria-label="Menu principal">
+        <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-400 transition hover:bg-white/5 hover:text-white">
+          <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-home"/></svg>Início
+        </a>
+        <a href="#" aria-current="page" class="flex items-center gap-3 rounded-xl bg-[color:var(--vulpi-red)] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-red-500/30">
+          <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-swap"/></svg>Transferências
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-400 transition hover:bg-white/5 hover:text-white">
+          <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-bag"/></svg>Poupança
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-400 transition hover:bg-white/5 hover:text-white">
+          <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-card"/></svg>Pagamentos
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-400 transition hover:bg-white/5 hover:text-white">
+          <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-user"/></svg>Minha conta
+        </a>
+      </nav>
+
+      <a href="#" class="mt-auto flex items-center gap-3 border-t border-white/10 px-2 pt-5 text-sm text-slate-400 transition hover:text-white">
+        <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-help"/></svg>Central de Ajuda
+      </a>
+    </aside>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

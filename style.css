@@ -1,0 +1,71 @@
+:root {
+  --vulpi-red: #f04747;
+  --vulpi-dark: #101014;
+  --vulpi-bg: #f6f7fb;
+  --vulpi-ink: #12151f;
+  --vulpi-muted: #6b7280;
+  --vulpi-line: #e5e7ee;
+  --vulpi-green: #16a34a;
+  --vulpi-font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  font-family: var(--vulpi-font);
+  background-color: var(--vulpi-bg);
+  color: var(--vulpi-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ic {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--vulpi-red);
+  outline-offset: 2px;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#resumo-total[data-tamanho="medio"] { font-size: 1.875rem; line-height: 2.25rem; }
+#resumo-total[data-tamanho="pequeno"] { font-size: 1.5rem; line-height: 2rem; }
+
+.contatos {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+.contatos > div {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 0.35s;
+}
+.contatos[data-aberto="true"] { grid-template-rows: 1fr; }
+.contatos[data-aberto="true"] > div { visibility: visible; transition-delay: 0s; }
+
+.contatos label {
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.contatos[data-aberto="true"] label {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i) * 70ms + 100ms);
+}
+.contatos label:active { transform: scale(0.96); }
+
+@media (prefers-reduced-motion: reduce) {
+  .contatos, .contatos > div, .contatos label { transition: none !important; }
+}
